@@ -1,0 +1,38 @@
+Bu projedeki kod şu an düzgün çalışmıyor. Senden, projenin mevcut yapısını ve 
+mimarisini BOZMADAN, programı çalışır hale getirmeni istiyorum. Aşağıdaki sırayla 
+ilerle:
+
+1. TEŞHİS (önce sadece analiz, henüz düzeltme yapma)
+   - Projeyi çalıştırmayı dene (uygun komutu kod tabanından kendin bul: 
+     npm/gradle/python vb.) ve aldığın tüm hataları olduğu gibi raporla.
+   - Hataları kategorilere ayır: bağımlılık/sürüm hataları, eksik dosya/konfigürasyon, 
+     derleme/syntax hataları, çalışma zamanı hataları, ortam (environment) sorunları.
+   - Her hata için kök nedeni açıkla.
+
+2. DÜZELTME PLANI (uygulamadan önce bana sun)
+   - Tespit ettiğin her sorun için önerdiğin çözümü, hangi dosyada ne değişeceğini 
+     ve neden gerektiğini maddeler halinde yaz.
+   - "Düşük riskli" (sürüm güncelleme, eksik bağımlılık ekleme, config düzeltme) ve 
+     "yüksek riskli" (kod mantığı/yapısı değişikliği) düzeltmeleri ayrı işaretle.
+
+3. DÜZELTMEYİ UYGULA (plan onaylandıktan sonra)
+   Şu kurallara kesinlikle uy:
+   - Klasör/dosya yapısını, modül organizasyonunu ve mimariyi DEĞİŞTİRME.
+   - Mevcut özellikleri, fonksiyon imzalarını ve davranışları KORU; sadece çalışmasını 
+     engelleyen şeyleri düzelt.
+   - Mümkün olan en küçük değişikliği yap (minimal diff). Gereksiz "iyileştirme", 
+     yeniden yazma (refactor) veya kütüphane değiştirme YAPMA.
+   - Bir dosyayı değiştirmeden önce ne değiştireceğini ve nedenini kısaca belirt.
+   - Sürüm uyumsuzluğu varsa, projenin geri kalanıyla uyumlu olan sürümü tercih et; 
+     bütün bağımlılıkları topluca güncelleme.
+   - Yaptığın her değişikliği değişiklik günlüğü olarak DEGISIKLIKLER.md dosyasına 
+     yaz (hangi dosya, ne değişti, neden).
+
+4. DOĞRULAMA
+   - Düzeltmelerden sonra programı tekrar çalıştır ve başarıyla ayağa kalktığını 
+     (veya kaldığı yeri) göster.
+   - Hâlâ çözülemeyen sorun varsa, neyin eksik olduğunu (ör. benden alınması gereken 
+     bir API anahtarı, veritabanı bağlantısı, ortam değişkeni) açıkça belirt.
+
+Tahminle düzeltme yapma; her değişikliği gerçek hata çıktısına dayandır. Emin 
+olmadığın bir şeyi değiştirmeden önce bana sor. Türkçe açıkla.

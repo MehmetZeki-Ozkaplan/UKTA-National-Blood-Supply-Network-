@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "115297079383",
+    "firebase_url": "https://sifa-a635f-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "sifa-a635f",
+    "storage_bucket": "sifa-a635f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:115297079383:android:68e77d217d3fdedf551312",
+        "android_client_info": {
+          "package_name": "com.example.sifa_donor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOXQqWvAwUH1kdo_PeiqHtktvLRJbAlTk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
