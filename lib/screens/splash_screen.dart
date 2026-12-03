@@ -137,7 +137,7 @@ class _SplashScreenState extends State<SplashScreen>
                       child: Column(
                         children: [
                           Text(
-                            'ŞİFA',
+                            'UKTA',
                             style: TextStyle(
                               fontSize: 38,
                               fontWeight: FontWeight.bold,

@@ -5,7 +5,8 @@ class EmergencyContactsScreen extends StatefulWidget {
   const EmergencyContactsScreen({Key? key}) : super(key: key);
 
   @override
-  State<EmergencyContactsScreen> createState() => _EmergencyContactsScreenState();
+  State<EmergencyContactsScreen> createState() =>
+      _EmergencyContactsScreenState();
 }
 
 class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
@@ -117,38 +118,39 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
         PopupMenuButton<String>(
           icon: const Icon(Icons.more_vert, color: Colors.white),
           onSelected: _handleMenuSelection,
-          itemBuilder: (context) => [
-            const PopupMenuItem(
-              value: 'import',
-              child: Row(
-                children: [
-                  Icon(Icons.contact_phone, size: 20),
-                  SizedBox(width: 12),
-                  Text('Kişilerden İçe Aktar'),
-                ],
-              ),
-            ),
-            const PopupMenuItem(
-              value: 'export',
-              child: Row(
-                children: [
-                  Icon(Icons.share, size: 20),
-                  SizedBox(width: 12),
-                  Text('Dışa Aktar'),
-                ],
-              ),
-            ),
-            const PopupMenuItem(
-              value: 'backup',
-              child: Row(
-                children: [
-                  Icon(Icons.cloud_upload, size: 20),
-                  SizedBox(width: 12),
-                  Text('Yedekle'),
-                ],
-              ),
-            ),
-          ],
+          itemBuilder:
+              (context) => [
+                const PopupMenuItem(
+                  value: 'import',
+                  child: Row(
+                    children: [
+                      Icon(Icons.contact_phone, size: 20),
+                      SizedBox(width: 12),
+                      Text('Kişilerden İçe Aktar'),
+                    ],
+                  ),
+                ),
+                const PopupMenuItem(
+                  value: 'export',
+                  child: Row(
+                    children: [
+                      Icon(Icons.share, size: 20),
+                      SizedBox(width: 12),
+                      Text('Dışa Aktar'),
+                    ],
+                  ),
+                ),
+                const PopupMenuItem(
+                  value: 'backup',
+                  child: Row(
+                    children: [
+                      Icon(Icons.cloud_upload, size: 20),
+                      SizedBox(width: 12),
+                      Text('Yedekle'),
+                    ],
+                  ),
+                ),
+              ],
         ),
       ],
     );
@@ -184,11 +186,7 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
             children: [
               Row(
                 children: [
-                  Icon(
-                    Icons.emergency,
-                    color: Colors.white,
-                    size: 24,
-                  ),
+                  Icon(Icons.emergency, color: Colors.white, size: 24),
                   const SizedBox(width: 12),
                   Text(
                     '${_contacts.length} Acil Kontak',
@@ -218,19 +216,12 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.info_outline,
-                      color: Colors.white,
-                      size: 20,
-                    ),
+                    Icon(Icons.info_outline, color: Colors.white, size: 20),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'En fazla 5 acil durum kontağı ekleyebilirsiniz',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                        ),
+                        style: TextStyle(color: Colors.white, fontSize: 13),
                       ),
                     ),
                   ],
@@ -252,7 +243,11 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
         itemCount: _contacts.length,
         itemBuilder: (context, index) {
           final contact = _contacts[index];
-          return _buildContactCard(contact, index, key: ValueKey(contact['id']));
+          return _buildContactCard(
+            contact,
+            index,
+            key: ValueKey(contact['id']),
+          );
         },
       ),
     );
@@ -301,21 +296,27 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                _getPriorityColor(contact['priority'] ?? '1')
-                                    .withOpacity(0.1),
-                                _getPriorityColor(contact['priority'] ?? '1')
-                                    .withOpacity(0.2),
+                                _getPriorityColor(
+                                  contact['priority'] ?? '1',
+                                ).withOpacity(0.1),
+                                _getPriorityColor(
+                                  contact['priority'] ?? '1',
+                                ).withOpacity(0.2),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(30),
                             border: Border.all(
-                              color: _getPriorityColor(contact['priority'] ?? '1'),
+                              color: _getPriorityColor(
+                                contact['priority'] ?? '1',
+                              ),
                               width: 2,
                             ),
                           ),
                           child: Icon(
                             _getRelationIcon(contact['relation'] ?? ''),
-                            color: _getPriorityColor(contact['priority'] ?? '1'),
+                            color: _getPriorityColor(
+                              contact['priority'] ?? '1',
+                            ),
                             size: 28,
                           ),
                         ),
@@ -329,7 +330,10 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
                               decoration: BoxDecoration(
                                 color: Colors.red.shade600,
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: Colors.white, width: 2),
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
                               ),
                               child: const Icon(
                                 Icons.star,
@@ -398,10 +402,7 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.drag_handle,
-                      color: Colors.grey.shade400,
-                    ),
+                    Icon(Icons.drag_handle, color: Colors.grey.shade400),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -458,13 +459,8 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
         foregroundColor: color,
         elevation: 0,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -541,12 +537,11 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
 
   Widget _buildFloatingActionButton() {
     if (_contacts.isEmpty) return const SizedBox();
-    
+
     return FloatingActionButton(
       onPressed: _contacts.length >= 5 ? null : _addNewContact,
-      backgroundColor: _contacts.length >= 5 
-          ? Colors.grey.shade400 
-          : Colors.red.shade600,
+      backgroundColor:
+          _contacts.length >= 5 ? Colors.grey.shade400 : Colors.red.shade600,
       child: Icon(
         _contacts.length >= 5 ? Icons.block : Icons.add,
         color: Colors.white,
@@ -602,7 +597,7 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
       }
       final contact = _contacts.removeAt(oldIndex);
       _contacts.insert(newIndex, contact);
-      
+
       // Update priorities
       for (int i = 0; i < _contacts.length; i++) {
         _contacts[i]['priority'] = '${i + 1}';
@@ -643,33 +638,36 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
   void _exportContacts() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        title: const Text('Kontakları Dışa Aktar'),
-        content: const Text('Acil durum kontaklarınızı hangi formatta paylaşmak istiyorsunuz?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('İptal'),
+      builder:
+          (context) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            title: const Text('Kontakları Dışa Aktar'),
+            content: const Text(
+              'Acil durum kontaklarınızı hangi formatta paylaşmak istiyorsunuz?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('İptal'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _shareContacts('Metin');
+                },
+                child: const Text('Metin'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _shareContacts('QR Kod');
+                },
+                child: const Text('QR Kod'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _shareContacts('Metin');
-            },
-            child: const Text('Metin'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _shareContacts('QR Kod');
-            },
-            child: const Text('QR Kod'),
-          ),
-        ],
-      ),
     );
   }
 
@@ -720,7 +718,8 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
     final emailController = TextEditingController(
       text: existingContact?['email'] ?? '',
     );
-    String selectedRelation = existingContact?['relation'] ?? _relationOptions[0];
+    String selectedRelation =
+        existingContact?['relation'] ?? _relationOptions[0];
 
     showModalBottomSheet(
       context: context,
@@ -728,177 +727,191 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) => Container(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-          ),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+      builder:
+          (context) => StatefulBuilder(
+            builder:
+                (context, setModalState) => Container(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  isEditing ? 'Kontağı Düzenle' : 'Yeni Kontak Ekle',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey.shade800,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                
-                // Name Field
-                TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    labelText: 'Ad Soyad',
-                    prefixIcon: const Icon(Icons.person),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    filled: true,
-                    fillColor: Colors.grey.shade50,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                
-                // Relation Dropdown
-                DropdownButtonFormField<String>(
-                  value: selectedRelation,
-                  decoration: InputDecoration(
-                    labelText: 'Yakınlık',
-                    prefixIcon: const Icon(Icons.family_restroom),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    filled: true,
-                    fillColor: Colors.grey.shade50,
-                  ),
-                  items: _relationOptions.map((relation) {
-                    return DropdownMenuItem(
-                      value: relation,
-                      child: Text(relation),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    setModalState(() {
-                      selectedRelation = value!;
-                    });
-                  },
-                ),
-                const SizedBox(height: 16),
-                
-                // Phone Field
-                TextField(
-                  controller: phoneController,
-                  keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(
-                    labelText: 'Telefon Numarası',
-                    prefixIcon: const Icon(Icons.phone),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    filled: true,
-                    fillColor: Colors.grey.shade50,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                
-                // Email Field
-                TextField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(
-                    labelText: 'E-posta (Opsiyonel)',
-                    prefixIcon: const Icon(Icons.email),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    filled: true,
-                    fillColor: Colors.grey.shade50,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                
-                // Action Buttons
-                Row(
-                  children: [
-                    if (isEditing) ...[
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            _deleteContact(existingContact['id']!);
-                          },
-                          icon: const Icon(Icons.delete, size: 18),
-                          label: const Text('Sil'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.red.shade600,
-                            side: BorderSide(color: Colors.red.shade600),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Center(
+                          child: Container(
+                            width: 40,
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(2),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          if (nameController.text.isNotEmpty &&
-                              phoneController.text.isNotEmpty) {
-                            Navigator.pop(context);
-                            _saveContact(
-                              existingContact,
-                              nameController.text,
-                              selectedRelation,
-                              phoneController.text,
-                              emailController.text,
-                            );
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: const Text('Ad ve telefon numarası gereklidir'),
-                                backgroundColor: Colors.red.shade600,
-                              ),
-                            );
-                          }
-                        },
-                        icon: Icon(isEditing ? Icons.save : Icons.add, size: 18),
-                        label: Text(isEditing ? 'Güncelle' : 'Ekle'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red.shade600,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                        const SizedBox(height: 24),
+                        Text(
+                          isEditing ? 'Kontağı Düzenle' : 'Yeni Kontak Ekle',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey.shade800,
                           ),
                         ),
-                      ),
+                        const SizedBox(height: 24),
+
+                        // Name Field
+                        TextField(
+                          controller: nameController,
+                          decoration: InputDecoration(
+                            labelText: 'Ad Soyad',
+                            prefixIcon: const Icon(Icons.person),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            filled: true,
+                            fillColor: Colors.grey.shade50,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Relation Dropdown
+                        DropdownButtonFormField<String>(
+                          value: selectedRelation,
+                          decoration: InputDecoration(
+                            labelText: 'Yakınlık',
+                            prefixIcon: const Icon(Icons.family_restroom),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            filled: true,
+                            fillColor: Colors.grey.shade50,
+                          ),
+                          items:
+                              _relationOptions.map((relation) {
+                                return DropdownMenuItem(
+                                  value: relation,
+                                  child: Text(relation),
+                                );
+                              }).toList(),
+                          onChanged: (value) {
+                            setModalState(() {
+                              selectedRelation = value!;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Phone Field
+                        TextField(
+                          controller: phoneController,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            labelText: 'Telefon Numarası',
+                            prefixIcon: const Icon(Icons.phone),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            filled: true,
+                            fillColor: Colors.grey.shade50,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Email Field
+                        TextField(
+                          controller: emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: InputDecoration(
+                            labelText: 'E-posta (Opsiyonel)',
+                            prefixIcon: const Icon(Icons.email),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            filled: true,
+                            fillColor: Colors.grey.shade50,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+
+                        // Action Buttons
+                        Row(
+                          children: [
+                            if (isEditing) ...[
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                    _deleteContact(existingContact['id']!);
+                                  },
+                                  icon: const Icon(Icons.delete, size: 18),
+                                  label: const Text('Sil'),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.red.shade600,
+                                    side: BorderSide(
+                                      color: Colors.red.shade600,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                            ],
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  if (nameController.text.isNotEmpty &&
+                                      phoneController.text.isNotEmpty) {
+                                    Navigator.pop(context);
+                                    _saveContact(
+                                      existingContact,
+                                      nameController.text,
+                                      selectedRelation,
+                                      phoneController.text,
+                                      emailController.text,
+                                    );
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: const Text(
+                                          'Ad ve telefon numarası gereklidir',
+                                        ),
+                                        backgroundColor: Colors.red.shade600,
+                                      ),
+                                    );
+                                  }
+                                },
+                                icon: Icon(
+                                  isEditing ? Icons.save : Icons.add,
+                                  size: 18,
+                                ),
+                                label: Text(isEditing ? 'Güncelle' : 'Ekle'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.red.shade600,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-              ],
-            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -912,7 +925,9 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
     setState(() {
       if (existingContact != null) {
         // Update existing contact
-        final index = _contacts.indexWhere((c) => c['id'] == existingContact['id']);
+        final index = _contacts.indexWhere(
+          (c) => c['id'] == existingContact['id'],
+        );
         if (index != -1) {
           _contacts[index] = {
             'id': existingContact['id']!,
@@ -939,7 +954,9 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(existingContact != null ? 'Kontak güncellendi' : 'Kontak eklendi'),
+        content: Text(
+          existingContact != null ? 'Kontak güncellendi' : 'Kontak eklendi',
+        ),
         backgroundColor: Colors.green.shade600,
       ),
     );
@@ -948,41 +965,46 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
   void _deleteContact(String contactId) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        title: const Text('Kontağı Sil'),
-        content: const Text('Bu acil durum kontağını silmek istediğinizden emin misiniz?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('İptal'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              setState(() {
-                _contacts.removeWhere((contact) => contact['id'] == contactId);
-                // Update priorities
-                for (int i = 0; i < _contacts.length; i++) {
-                  _contacts[i]['priority'] = '${i + 1}';
-                }
-              });
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: const Text('Kontak silindi'),
-                  backgroundColor: Colors.red.shade600,
-                ),
-              );
-            },
-            child: Text(
-              'Sil',
-              style: TextStyle(color: Colors.red.shade600),
+      builder:
+          (context) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
+            title: const Text('Kontağı Sil'),
+            content: const Text(
+              'Bu acil durum kontağını silmek istediğinizden emin misiniz?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('İptal'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  setState(() {
+                    _contacts.removeWhere(
+                      (contact) => contact['id'] == contactId,
+                    );
+                    // Update priorities
+                    for (int i = 0; i < _contacts.length; i++) {
+                      _contacts[i]['priority'] = '${i + 1}';
+                    }
+                  });
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('Kontak silindi'),
+                      backgroundColor: Colors.red.shade600,
+                    ),
+                  );
+                },
+                child: Text(
+                  'Sil',
+                  style: TextStyle(color: Colors.red.shade600),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
@@ -992,122 +1014,169 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            
-            // Contact Header
-            Row(
+      builder:
+          (context) => Container(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        _getPriorityColor(contact['priority'] ?? '1')
-                            .withOpacity(0.1),
-                        _getPriorityColor(contact['priority'] ?? '1')
-                            .withOpacity(0.2),
-                      ],
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    borderRadius: BorderRadius.circular(40),
-                    border: Border.all(
-                      color: _getPriorityColor(contact['priority'] ?? '1'),
-                      width: 2,
-                    ),
-                  ),
-                  child: Icon(
-                    _getRelationIcon(contact['relation'] ?? ''),
-                    color: _getPriorityColor(contact['priority'] ?? '1'),
-                    size: 40,
                   ),
                 ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        contact['name'] ?? '',
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                const SizedBox(height: 24),
+
+                // Contact Header
+                Row(
+                  children: [
+                    Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            _getPriorityColor(
+                              contact['priority'] ?? '1',
+                            ).withOpacity(0.1),
+                            _getPriorityColor(
+                              contact['priority'] ?? '1',
+                            ).withOpacity(0.2),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(40),
+                        border: Border.all(
+                          color: _getPriorityColor(contact['priority'] ?? '1'),
+                          width: 2,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        contact['relation'] ?? '',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.grey.shade600,
-                          fontWeight: FontWeight.w500,
-                        ),
+                      child: Icon(
+                        _getRelationIcon(contact['relation'] ?? ''),
+                        color: _getPriorityColor(contact['priority'] ?? '1'),
+                        size: 40,
                       ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: _getPriorityColor(contact['priority'] ?? '1')
-                              .withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'Öncelik: ${contact['priority']}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: _getPriorityColor(contact['priority'] ?? '1'),
+                    ),
+                    const SizedBox(width: 20),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            contact['name'] ?? '',
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            contact['relation'] ?? '',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.grey.shade600,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: _getPriorityColor(
+                                contact['priority'] ?? '1',
+                              ).withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              'Öncelik: ${contact['priority']}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: _getPriorityColor(
+                                  contact['priority'] ?? '1',
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 32),
+
+                // Contact Info
+                _buildDetailRow('Telefon', contact['phone'] ?? ''),
+                if (contact['email']?.isNotEmpty ?? false) ...[
+                  const SizedBox(height: 16),
+                  _buildDetailRow('E-posta', contact['email'] ?? ''),
+                ],
+                const SizedBox(height: 32),
+
+                // Action Buttons
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          _callContact(contact['phone'] ?? '');
+                        },
+                        icon: const Icon(Icons.call, size: 20),
+                        label: const Text('Ara'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green.shade600,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          _messageContact(contact['phone'] ?? '');
+                        },
+                        icon: const Icon(Icons.message, size: 20),
+                        label: const Text('Mesaj'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue.shade600,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            
-            // Contact Info
-            _buildDetailRow('Telefon', contact['phone'] ?? ''),
-            if (contact['email']?.isNotEmpty ?? false) ...[
-              const SizedBox(height: 16),
-              _buildDetailRow('E-posta', contact['email'] ?? ''),
-            ],
-            const SizedBox(height: 32),
-            
-            // Action Buttons
-            Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton.icon(
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
                     onPressed: () {
                       Navigator.pop(context);
-                      _callContact(contact['phone'] ?? '');
+                      _editContact(contact);
                     },
-                    icon: const Icon(Icons.call, size: 20),
-                    label: const Text('Ara'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green.shade600,
-                      foregroundColor: Colors.white,
+                    icon: const Icon(Icons.edit, size: 20),
+                    label: const Text('Düzenle'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.orange.shade600,
+                      side: BorderSide(color: Colors.orange.shade600),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -1115,51 +1184,10 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen>
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _messageContact(contact['phone'] ?? '');
-                    },
-                    icon: const Icon(Icons.message, size: 20),
-                    label: const Text('Mesaj'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue.shade600,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                  ),
-                ),
+                const SizedBox(height: 16),
               ],
             ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _editContact(contact);
-                },
-                icon: const Icon(Icons.edit, size: 20),
-                label: const Text('Düzenle'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.orange.shade600,
-                  side: BorderSide(color: Colors.orange.shade600),
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-        ),
-      ),
+          ),
     );
   }
 

@@ -496,7 +496,7 @@ class _RegisterScreenState extends State<RegisterScreen>
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Hesabınız başarıyla oluşturuldu! ŞİFA ailesine hoş geldiniz.',
+                      'Hesabınız başarıyla oluşturuldu! UKTA ailesine hoş geldiniz.',
                       style: const TextStyle(fontSize: 14),
                     ),
                   ),

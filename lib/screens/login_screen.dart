@@ -538,7 +538,7 @@ class _LoginScreenState extends State<LoginScreen>
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'ŞİFA kan bağışı platformuna giriş yapın',
+                        'UKTA kan bağışı platformuna giriş yapın',
                         style: TextStyle(
                           fontSize: 16,
                           color: Colors.grey.shade600,

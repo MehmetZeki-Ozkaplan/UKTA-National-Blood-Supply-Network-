@@ -64,23 +64,21 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
 
         // TensorFlow Lite kütüphaneleri
-    implementation 'org.tensorflow:tensorflow-lite-task-vision:0.4.4' // Görüntü işleme görevleri için
-    implementation 'org.tensorflow:tensorflow-lite-task-task:0.4.4'  // Temel TFLite görevleri
-    implementation 'org.tensorflow:tensorflow-lite-task-base:0.4.4'  // Temel TFLite bileşenleri
+    implementation("org.tensorflow:tensorflow-lite-task-vision:0.4.4")
+    implementation("org.tensorflow:tensorflow-lite-task-base:0.4.4")
 
     // Görüntü yükleme ve işleme için TensorFlow Lite Support kütüphanesi
-    // Bu, Bitmap'i modelin beklediği Tensor'a dönüştürmeyi kolaylaştırır.
-    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4' 
+    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
 
     // Kotlin Extensions ve Coroutines (Asenkron işlemler için)
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 
     // CameraX
-    def camerax_version = "1.3.1" // En son kararlı sürümü kontrol edin
-    implementation "androidx.camera:camera-core:${camerax_version}"
-    implementation "androidx.camera:camera-camera2:${camerax_version}"
-    implementation "androidx.camera:camera-lifecycle:${camerax_version}"
-    implementation "androidx.camera:camera-view:${camerax_version}"
+    val camerax_version = "1.3.1"
+    implementation("androidx.camera:camera-core:${camerax_version}")
+    implementation("androidx.camera:camera-camera2:${camerax_version}")
+    implementation("androidx.camera:camera-lifecycle:${camerax_version}")
+    implementation("androidx.camera:camera-view:${camerax_version}")
 
     // Core library desugaring
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
